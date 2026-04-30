@@ -1,49 +1,45 @@
-// ================================
-// CAPTURA DOS ELEMENTOS
-// ================================
+const pecas = document.querySelectorAll(".peca");
+const contador = document.getElementById("contador");
+const mensagem = document.getElementById("mensagemFinal");
 
-const botao = document.getElementById("btnAtivar");
-const statusTexto = document.getElementById("statusTexto");
-const peca = document.getElementById("peca");
-const icone = document.getElementById("iconePeca");
-const titulo = document.getElementById("tituloPeca");
-const texto = document.getElementById("textoPeca");
+pecas.forEach((peca) => {
 
-// ================================
-// ESTADO
-// ================================
+  const botao = peca.querySelector(".btn-desbloquear");
+  const icone = peca.querySelector(".icone");
+  const texto = peca.querySelector(".texto");a
 
-let ativada = false;
+  let ativada = false;
 
-// ================================
-// EVENTO DO BOTÃO
-// ================================
+  botao.addEventListener("click", (e) => {
+    e.stopPropagation();
 
-botao.addEventListener("click", function () {
+    if (!ativada) {
+      peca.classList.add("ativa");
+      icone.innerText = "🔓";
+      texto.innerText = "Clique para entrar";
 
-  statusTexto.textContent = "Peça Ativada";
-  statusTexto.style.color = "#22c55e";
+      botao.innerText = "Desbloqueada";
+      botao.disabled = true;
 
-  peca.classList.remove("bloqueada");
-  peca.classList.add("ativa");
+      ativada = true;
 
-  icone.textContent = "🧩";
-  titulo.textContent = "Peça Ativada";
-  texto.textContent = "Clique na peça para continuar";
+      atualizarContador();
+    }
+  });
 
-  botao.disabled = true;
+  peca.addEventListener("click", () => {
+    if (ativada) {
+      window.location.href = peca.dataset.link;
+    }
+  });
 
-  ativada = true;
 });
 
-// ================================
-// EVENTO NA PEÇA (REDIRECIONAMENTO)
-// ================================
+function atualizarContador() {
+  const total = document.querySelectorAll(".peca.ativa").length;
+  contador.innerText = `Peças desbloqueadas: ${total}`;
 
-peca.addEventListener("click", function () {
-
-  if (ativada === true) {
-    window.location.href = "aula.html";
+  if (total === 4) {
+    mensagem.innerText = "🎉 Parabéns! Você completou!";
   }
-
-});
+}

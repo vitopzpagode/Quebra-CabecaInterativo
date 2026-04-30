@@ -1,207 +1,156 @@
-/* Remove margens e espaçamentos padrões dos navegadores */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* Estiliza o corpo da página */
 body {
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  background:
-    radial-gradient(circle at top left, #1d4ed8, transparent 30%),
-    linear-gradient(135deg, #020617, #0f172a);
-  color: #f8fafc;
-}
-
-/* Define largura máxima do conteúdo */
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 60px 0;
-}
-
-/* Centraliza o cabeçalho */
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-/* Estiliza a etiqueta superior */
-.tag {
-  display: inline-block;
-  padding: 8px 16px;
-  margin-bottom: 16px;
-  border-radius: 999px;
-  background-color: rgba(59, 130, 246, 0.15);
-  color: #93c5fd;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* Estiliza o título principal */
-.hero h1 {
-  font-size: 42px;
-  margin-bottom: 16px;
-}
-
-/* Estiliza o parágrafo de descrição */
-.descricao {
-  max-width: 650px;
-  margin: 0 auto;
-  color: #cbd5e1;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-/* Divide a área do projeto em duas colunas */
-.area-projeto {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-/* Estiliza o card de informações */
-.card-info {
-  background-color: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-}
-
-/* Estiliza o título do card */
-.card-info h2 {
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-/* Estiliza o texto do card */
-.card-info p {
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-
-/* Estiliza a caixa de status */
-.status-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: rgba(2, 6, 23, 0.7);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 24px;
-}
-
-/* Estiliza o texto "Status:" */
-.status-box span {
-  color: #94a3b8;
-}
-
-/* Estiliza o texto do status */
-.status-box strong {
-  color: #facc15;
-}
-
-/* Estiliza o botão principal */
-.btn-principal {
-  width: 100%;
-  padding: 15px 20px;
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  font-family: Arial;
+  background: #0f172a;
   color: white;
-  font-size: 16px;
-  font-weight: bold;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 200px);
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.peca {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 20px;
   cursor: pointer;
   transition: 0.3s;
 }
 
-/* Efeito quando passa o mouse no botão */
-.btn-principal:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
-}
-
-/* Estiliza a peça do quebra-cabeça */
-.peca {
-  min-height: 340px;
-  border-radius: 32px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: 0.4s;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Cria um brilho visual na peça */
-.peca::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.15));
-}
-
-/* Organiza o conteúdo interno da peça */
-.peca-conteudo {
-  position: relative;
-  text-align: center;
-  padding: 30px;
-}
-
-/* Estiliza o ícone da peça */
-.icone {
+.peca span {
+  font-size: 40px;
   display: block;
-  font-size: 70px;
-  margin-bottom: 20px;
 }
 
-/* Estiliza o título da peça */
-.peca h3 {
-  font-size: 30px;
-  margin-bottom: 12px;
+.peca:hover {
+  transform: scale(1.08);
 }
 
-/* Estiliza o texto da peça */
-.peca p {
-  color: #e2e8f0;
+.peca:active {
+  transform: scale(0.95);
+}
+
+.ativa {
+  background: #22c55e;
+}.ativa {
+  background: #22c55e;
+  transform: scale(1.05);
+}.btn-desbloquear {
+  margin-top: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-desbloquear:hover {
+  background: #2563eb;
+}
+
+.ativa {
+  background: #22c55e;
+}
+
+#contador {
+  margin-top: 20px;
   font-size: 18px;
 }
 
-/* Estado inicial da peça */
-.bloqueada {
-  background: linear-gradient(135deg, #334155, #0f172a);
-  border: 2px solid rgba(148, 163, 184, 0.2);
-  filter: grayscale(40%);
+#mensagemFinal {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #fbbf24;
+}body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: white;
+  text-align: center;
 }
 
-/* Estado ativado da peça */
+/* TÍTULO */
+h1 {
+  margin-top: 30px;
+  font-size: 32px;
+}
+
+/* CONTADOR */
+#contador {
+  margin-top: 10px;
+  color: #94a3b8;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* CARD */
+.peca {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 20px;
+  transition: 0.3s;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* HOVER */
+.peca:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* ATIVO */
 .ativa {
   background: linear-gradient(135deg, #16a34a, #22c55e);
-  border: 2px solid rgba(187, 247, 208, 0.6);
-  box-shadow: 0 25px 60px rgba(34, 197, 94, 0.35);
-  transform: scale(1.03);
+  animation: pulse 0.4s ease;
 }
 
-/* Altera a cor do título quando a peça está ativa */
-.ativa h3 {
-  color: #ffffff;
+/* ANIMAÇÃO */
+@keyframes pulse {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.05); }
 }
 
-/* Adaptação para telas menores */
-@media (max-width: 800px) {
-  .area-projeto {
-    grid-template-columns: 1fr;
-  }
+/* ÍCONE */
+.icone {
+  font-size: 45px;
+  display: block;
+  margin-bottom: 10px;
+}
 
-  .hero h1 {
-    font-size: 32px;
-  }
+/* BOTÃO */
+.btn-desbloquear {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-desbloquear:hover {
+  transform: scale(1.05);
+}
+
+/* FINAL */
+#mensagemFinal {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #22c55e;
 }

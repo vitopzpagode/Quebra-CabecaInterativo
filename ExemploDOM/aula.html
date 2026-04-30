@@ -3,49 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Introdução ao JavaScript + DOM</title>
+  <title>Aula - DOM</title>
 
-  <!-- CSS da página -->
   <link rel="stylesheet" href="css/aula.css">
 </head>
 <body>
 
-  <main class="container">
+  <div class="container">
 
-    <h1>Introdução ao JavaScript + DOM</h1>
+    <h1>📘 Introdução ao JavaScript + DOM</h1>
 
     <section>
-      <h2>Objetivo da Aula</h2>
+      <h2>🎯 Objetivo da Aula</h2>
       <ul>
-        <li>Entender o papel do JavaScript no navegador</li>
-        <li>Compreender o que é o DOM</li>
-        <li>Acessar elementos da página</li>
-        <li>Reagir a eventos do usuário</li>
-        <li>Alterar conteúdo dinamicamente</li>
+        <li>Entender o JavaScript no navegador</li>
+        <li>Visualizar o DOM</li>
+        <li>Selecionar elementos</li>
+        <li>Responder eventos</li>
+        <li>Modificar conteúdo</li>
       </ul>
     </section>
 
     <section>
-      <h2>O que é o DOM?</h2>
-      <p><strong>DOM = Document Object Model</strong></p>
-      <p>É a estrutura que representa o HTML dentro do navegador.</p>
-    </section>
+      <h2>🧠 O que é o DOM?</h2>
+      <p>O DOM é uma representação organizada do HTML criada pelo navegador.</p>
 
-    <section>
-      <h2>Exemplo</h2>
-      <pre>
+<pre>
 BODY
- ├── H1
+ ├── H1 (Bem-vindo)
  └── BUTTON
-      </pre>
+</pre>
     </section>
 
     <section>
-      <h2>Conclusão</h2>
-      <p>JavaScript manipula o DOM — não diretamente o HTML.</p>
+      <h2>🔎 Seleção de elementos</h2>
+
+<pre>
+document.getElementById("titulo");
+</pre>
     </section>
 
-  </main>
+    <section>
+      <h2>⚡ Evento de clique</h2>
+
+<pre>
+botao.addEventListener("click", function () {
+  alert("Você clicou!");
+});
+</pre>
+    </section>
+
+    <section>
+      <h2>🛠️ Manipulação</h2>
+
+<pre>
+elemento.innerText = "Novo conteúdo";
+elemento.style.color = "blue";
+</pre>
+    </section>
+
+    <section>
+      <h2>🚀 Conclusão</h2>
+      <p>Agora você já consegue criar interações com JavaScript.</p>
+    </section>
+
+  </div>
 
 </body>
 </html>
