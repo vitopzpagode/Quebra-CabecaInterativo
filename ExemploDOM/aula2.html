@@ -1,22 +1,105 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Aula Eventos</title>
-<link rel="stylesheet" href="css/aula.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 2 - Frontend Inteligente</title>
+
+  <link rel="stylesheet" href="css/aula.css">
 </head>
 <body>
 
-<button onclick="voltar()">⬅ Voltar</button>
+  <main class="container">
 
-<h1>⚡ Eventos</h1>
-<p>Eventos permitem interação do usuário.</p>
+    <!-- BOTÃO VOLTAR -->
+    <a href="index.html">
+      <button class="btn-voltar">⬅ Voltar</button>
+    </a>
 
-<script>
-function voltar() {
-  window.location.href = "index.html";
+    <h1>Frontend Inteligente com JavaScript</h1>
+
+    <section>
+      <h2>🎯 Objetivo</h2>
+      <div class="card">
+        <p>Nesta aula, você vai evoluir o projeto aprendendo a trabalhar com múltiplos elementos e estados dinâmicos.</p>
+        <p>Também vai entender como o JavaScript pode controlar o comportamento visual da interface.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧠 Revisão</h2>
+      <div class="card">
+        <p>O DOM representa a estrutura da página no navegador.</p>
+        <p>Com JavaScript, conseguimos acessar e modificar elementos.</p>
+        <p>Eventos permitem reagir às ações do usuário.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🚀 Manipulação de Classes</h2>
+      <div class="card">
+
+<pre><code>
+elemento.classList.add("ativa");
+elemento.classList.remove("ativa");
+elemento.classList.toggle("ativa");
+</code></pre>
+
+        <p>O <strong>toggle</strong> alterna automaticamente o estado.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧠 Estado Dinâmico</h2>
+      <div class="card">
+
+<pre><code>
+if (elemento.classList.contains("ativa")) {
+  // está ativo
 }
-</script>
+</code></pre>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>📦 Trabalhando com Vários Elementos</h2>
+      <div class="card">
+
+<pre><code>
+const pecas = document.querySelectorAll(".peca");
+</code></pre>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>🖱️ Eventos em Múltiplos Elementos</h2>
+      <div class="card">
+
+<pre><code>
+pecas.forEach(function(peca) {
+
+  peca.addEventListener("click", function() {
+    // ação ao clicar
+  });
+
+});
+</code></pre>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>🧩 Evolução do Projeto</h2>
+      <div class="card">
+        <p>• várias peças funcionando ao mesmo tempo</p>
+        <p>• interação direta</p>
+        <p>• mudança visual dinâmica</p>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>

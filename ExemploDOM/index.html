@@ -3,48 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quebra-Cabeça</title>
-
+  <title>Quebra-Cabeça Interativo</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <h1>🧩 Quebra-Cabeça Interativo</h1>
+  <main class="container">
 
-  <div class="grid">
+    <section class="hero">
+      <p class="tag">Programação Website I</p>
+      <h1>Quebra-Cabeça Interativo</h1>
+      <p class="descricao">
+        Desbloqueie as páginas para acessar 🚀
+      </p>
+    </section>
 
-    <div class="peca" data-link="aula1.html">
-      <span class="icone">📘</span>
-      <h3>DOM</h3>
-      <p class="texto">Introdução ao DOM</p>
-      <button class="btn-desbloquear">Desbloquear</button>
-    </div>
+    <section class="area-projeto">
 
-    <div class="peca" data-link="aula2.html">
-      <span class="icone">⚡</span>
-      <h3>Eventos</h3>
-      <p class="texto">Eventos em JS</p>
-      <button class="btn-desbloquear">Desbloquear</button>
-    </div>
+      <div class="contador-box">
+        <h2>Peças ativadas: <span id="contador">0</span>/4</h2>
 
-    <div class="peca" data-link="aula3.html">
-      <span class="icone">🎨</span>
-      <h3>Estilo</h3>
-      <p class="texto">Manipulação CSS</p>
-      <button class="btn-desbloquear">Desbloquear</button>
-    </div>
+        <!-- MENSAGEM FINAL -->
+        <p id="mensagemFinal" style="text-align:center; margin-top:20px; font-weight:bold;"></p>
 
-    <div class="peca" data-link="aula.html">
-      <span class="icone">🧠</span>
-      <h3>Lógica</h3>
-      <p class="texto">Variáveis e condições</p>
-      <button class="btn-desbloquear">Desbloquear</button>
-    </div>
+        <!-- 🔄 BOTÃO RESET (ADICIONADO AQUI) -->
+        <button id="reset" style="
+          margin-top:15px;
+          padding:10px 15px;
+          border:none;
+          border-radius:10px;
+          background: linear-gradient(135deg, #22c55e, #16a34a);
+          color:white;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+          🔄 Resetar
+        </button>
 
-  </div>
+      </div>
 
-  <div id="contador">Peças desbloqueadas: 0</div>
-  <div id="mensagemFinal"></div>
+      <div class="grid-pecas">
+
+        <!-- PEÇA 1 -->
+        <div class="peca bloqueada">
+          <span class="icone">🔒</span>
+          <h3>Página 1</h3>
+          <p class="texto">Clique para desbloquear</p>
+
+          <a href="aula.html" target="_blank">
+            <button class="btn-abrir">Ir para página</button>
+          </a>
+        </div>
+
+        <!-- PEÇA 2 -->
+        <div class="peca bloqueada">
+          <span class="icone">🔒</span>
+          <h3>Página 2</h3>
+          <p class="texto">Clique para desbloquear</p>
+
+          <a href="aula2.html" target="_blank">
+            <button class="btn-abrir">Ir para página</button>
+          </a>
+        </div>
+
+        <!-- PEÇA 3 -->
+        <div class="peca bloqueada">
+          <span class="icone">🔒</span>
+          <h3>Página 3</h3>
+          <p class="texto">Clique para desbloquear</p>
+          <button class="btn-abrir">Ir para página</button>
+        </div>
+
+        <!-- PEÇA 4 -->
+        <div class="peca bloqueada">
+          <span class="icone">🔒</span>
+          <h3>Página 4</h3>
+          <p class="texto">Clique para desbloquear</p>
+          <button class="btn-abrir">Ir para página</button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
 
   <script src="js/script.js"></script>
 </body>
