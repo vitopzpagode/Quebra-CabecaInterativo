@@ -1,82 +1,199 @@
-/* Reset básico */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ========================= */
+/* RESET */
+/* ========================= */
 
-/* Corpo */
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg, #020617, #0f172a);
-  color: #f8fafc;
-  line-height: 1.6;
-}
-
-/* Container */
-.container {
-  width: 90%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 50px 0;
-}
-
-/* Títulos */
-h1 {
-  font-size: 36px;
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-h2 {
-  color: #60a5fa;
-  margin-bottom: 10px;
-}
-
-/* Seções */
-section {
-  margin-bottom: 40px;
-}
-
-/* Card */
-.card {
-  background: rgba(15, 23, 42, 0.9);
-  padding: 20px;
-  border-radius: 16px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-}
-
-/* Código */
-pre {
-  margin-top: 10px;
-}
-
-code {
-  display: block;
-  background: #020617;
-  padding: 12px;
-  border-radius: 10px;
-  color: #93c5fd;
-  overflow-x: auto;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 /* ========================= */
-/* BOTÃO VOLTAR (ADICIONADO) */
+/* BODY */
 /* ========================= */
 
-.btn-voltar {
-  margin-bottom: 20px;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
+body{
+  font-family:"Segoe UI", sans-serif;
+  color:white;
+  line-height:1.8;
+
+  background:
+    radial-gradient(circle at top left, rgba(0,255,200,0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(140,0,255,0.12), transparent 25%),
+    linear-gradient(135deg,#020202,#050505,#0a0a0a);
 }
 
-.btn-voltar:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+
+.container{
+  width:90%;
+  max-width:950px;
+  margin:auto;
+  padding:60px 0;
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+h1{
+  text-align:center;
+  font-size:52px;
+  margin-bottom:50px;
+  font-weight:900;
+  letter-spacing:-2px;
+
+  background:
+    linear-gradient(
+      to right,
+      #ffffff,
+      #00ffd5,
+      #9d4dff
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+    0 0 25px rgba(0,255,200,0.2);
+}
+
+h2{
+  font-size:28px;
+  margin-bottom:15px;
+  color:#ffffff;
+}
+
+/* ========================= */
+/* SEÇÕES */
+/* ========================= */
+
+section{
+  margin-bottom:35px;
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.card{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10,10,10,0.95),
+      rgba(20,20,20,0.92)
+    );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:26px;
+
+  padding:28px;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.05),
+    0 10px 35px rgba(0,0,0,0.7);
+}
+
+.card:hover{
+  transform:translateY(-5px);
+
+  border-color:rgba(0,255,200,0.2);
+
+  box-shadow:
+    0 0 30px rgba(0,255,200,0.08),
+    0 0 40px rgba(157,77,255,0.08),
+    0 15px 40px rgba(0,0,0,0.8);
+}
+
+/* ========================= */
+/* TEXTO */
+/* ========================= */
+
+.card p{
+  color:#d1d1d1;
+  margin-bottom:10px;
+}
+
+/* ========================= */
+/* CODIGO */
+/* ========================= */
+
+pre{
+  margin-top:15px;
+}
+
+code{
+  display:block;
+
+  background:#030303;
+
+  border:1px solid rgba(0,255,200,0.15);
+
+  color:#d1d5db;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  overflow-x:auto;
+
+  font-size:15px;
+
+  box-shadow:
+    inset 0 0 15px rgba(0,255,200,0.03);
+}
+
+/* ========================= */
+/* BOTÃO VOLTAR */
+/* ========================= */
+
+.btn-voltar{
+  margin-bottom:30px;
+  padding:13px 22px;
+
+  border:none;
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00ffd5,
+      #8b5cf6
+    );
+
+  color:white;
+
+  font-weight:800;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 0 20px rgba(0,255,200,0.2);
+}
+
+.btn-voltar:hover{
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 0 30px rgba(0,255,200,0.35),
+    0 0 45px rgba(157,77,255,0.25);
+}
+
+/* ========================= */
+/* RESPONSIVO */
+/* ========================= */
+
+@media(max-width:700px){
+
+  h1{
+    font-size:38px;
+  }
+
 }

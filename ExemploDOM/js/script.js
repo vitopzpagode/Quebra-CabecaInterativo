@@ -68,6 +68,7 @@ pecas.forEach((peca, index) => {
 
   // evita bug no botão interno
   const botao = peca.querySelector(".btn-abrir");
+
   if (botao) {
     botao.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -76,23 +77,27 @@ pecas.forEach((peca, index) => {
 
 });
 
-
 // 🔄 BOTÃO RESET
 if (botaoReset) {
+
   botaoReset.addEventListener("click", () => {
 
     desbloqueadas = [false, false, false, false];
 
     pecas.forEach((peca) => {
+
       peca.classList.remove("ativa");
       peca.classList.add("bloqueada");
 
       peca.querySelector(".icone").textContent = "🔒";
-      peca.querySelector(".texto").textContent = "Clique para desbloquear";
+      peca.querySelector(".texto").textContent =
+      "Clique para desbloquear";
+
     });
 
     contadorTexto.textContent = 0;
     mensagemFinal.textContent = "";
 
   });
+
 }

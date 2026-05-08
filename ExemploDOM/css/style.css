@@ -1,161 +1,372 @@
+/* ========================= */
 /* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
+/* ========================= */
 /* BODY */
-body {
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================= */
+
+body{
+  min-height:100vh;
+  font-family:"Segoe UI", sans-serif;
+  overflow-x:hidden;
+  color:white;
+
   background:
-    radial-gradient(circle at top left, #1d4ed8, transparent 30%),
-    linear-gradient(135deg, #020617, #0f172a);
-  color: #f8fafc;
+    radial-gradient(circle at top left, rgba(0,255,200,0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(140,0,255,0.15), transparent 25%),
+    radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 35%),
+    linear-gradient(135deg, #020202, #050505, #0b0b0b);
 }
 
+/* ========================= */
 /* CONTAINER */
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 60px 0;
+/* ========================= */
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:60px 0;
 }
 
+/* ========================= */
 /* HERO */
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
+/* ========================= */
+
+.hero{
+  text-align:center;
+  margin-bottom:60px;
 }
 
-.tag {
-  display: inline-block;
-  padding: 8px 16px;
-  margin-bottom: 16px;
-  border-radius: 999px;
-  background-color: rgba(59, 130, 246, 0.15);
-  color: #93c5fd;
-  font-size: 14px;
-  font-weight: bold;
+.tag{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(0,255,200,0.25);
+  color:#b8fff1;
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+    0 0 15px rgba(0,255,200,0.15);
+
+  margin-bottom:25px;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:2px;
 }
 
-.hero h1 {
-  font-size: 42px;
-  margin-bottom: 16px;
+.hero h1{
+  font-size:62px;
+  font-weight:900;
+  letter-spacing:-3px;
+  margin-bottom:20px;
+
+  background:linear-gradient(
+    to right,
+    #ffffff,
+    #00ffd5,
+    #9d4dff
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+    0 0 25px rgba(0,255,200,0.2);
 }
 
-.descricao {
-  max-width: 650px;
-  margin: 0 auto;
-  color: #cbd5e1;
-  font-size: 18px;
+.descricao{
+  color:#b6b6b6;
+  font-size:18px;
 }
 
+/* ========================= */
 /* CONTADOR */
-.contador-box {
-  text-align: center;
-  margin-bottom: 25px;
+/* ========================= */
+
+.contador-box{
+  margin-bottom:35px;
+  padding:28px;
+  border-radius:28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10,10,10,0.9),
+      rgba(20,20,20,0.8)
+    );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  backdrop-filter:blur(12px);
+
+  text-align:center;
+
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.08),
+    0 0 40px rgba(157,77,255,0.08);
 }
 
+.contador-box h2{
+  font-size:24px;
+}
+
+/* ========================= */
 /* GRID */
-.grid-pecas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+/* ========================= */
+
+.grid-pecas{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
 }
 
-/* PEÇA */
-.peca {
-  padding: 30px;
-  border-radius: 20px;
-  text-align: center;
-  cursor: pointer;
-  transition: 0.3s;
-  background: #334155;
-  border: 2px solid transparent;
+/* ========================= */
+/* PEÇAS */
+/* ========================= */
+
+.peca{
+  position:relative;
+  overflow:hidden;
+
+  padding:40px 30px;
+  border-radius:30px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12,12,12,0.95),
+      rgba(22,22,22,0.95)
+    );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  text-align:center;
+  cursor:pointer;
+
+  transition:0.4s ease;
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.6);
 }
 
-/* HOVER */
-.peca:hover {
-  transform: scale(1.05);
+/* brilho animado */
+
+.peca::before{
+  content:"";
+
+  position:absolute;
+
+  width:250px;
+  height:250px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0,255,200,0.15),
+      transparent 70%
+    );
+
+  top:-120px;
+  right:-120px;
+
+  transition:0.5s;
 }
 
+.peca:hover::before{
+  transform:scale(1.3);
+}
+
+.peca:hover{
+  transform:translateY(-10px);
+
+  border-color:rgba(0,255,200,0.25);
+
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.12),
+    0 0 40px rgba(157,77,255,0.1),
+    0 20px 50px rgba(0,0,0,0.8);
+}
+
+/* ========================= */
 /* BLOQUEADA */
-.bloqueada {
-  background: linear-gradient(135deg, #374151, #1f2937);
-  filter: grayscale(40%);
+/* ========================= */
+
+.bloqueada{
+  filter:grayscale(70%);
+  opacity:0.85;
 }
 
+/* ========================= */
 /* ATIVA */
-.ativa {
-  filter: none;
-  transform: scale(1.03);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+/* ========================= */
+
+.ativa{
+  transform:translateY(-6px);
+
+  border-color:rgba(255,255,255,0.15);
+
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.2),
+    0 0 50px rgba(157,77,255,0.18),
+    0 20px 60px rgba(0,0,0,0.9);
 }
 
-/* CORES BONITAS */
-.peca:nth-child(1).ativa {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+/* ========================= */
+/* CORES DIFERENTES */
+/* ========================= */
+
+.peca:nth-child(1).ativa{
+  background:
+    linear-gradient(
+      145deg,
+      #071610,
+      #001f16
+    );
 }
 
-.peca:nth-child(2).ativa {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+.peca:nth-child(2).ativa{
+  background:
+    linear-gradient(
+      145deg,
+      #06121b,
+      #001b2f
+    );
 }
 
-.peca:nth-child(3).ativa {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+.peca:nth-child(3).ativa{
+  background:
+    linear-gradient(
+      145deg,
+      #1f1500,
+      #362100
+    );
 }
 
-.peca:nth-child(4).ativa {
-  background: linear-gradient(135deg, #ef4444, #dc2626);
+.peca:nth-child(4).ativa{
+  background:
+    linear-gradient(
+      145deg,
+      #1a0618,
+      #30002d
+    );
 }
 
+/* ========================= */
 /* ÍCONE */
-.icone {
-  font-size: 50px;
-  display: block;
-  margin-bottom: 10px;
+/* ========================= */
+
+.icone{
+  display:block;
+  font-size:60px;
+  margin-bottom:18px;
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.3);
 }
 
+/* ========================= */
+/* TITULO DAS PEÇAS */
+/* ========================= */
+
+.peca h3{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+/* ========================= */
 /* TEXTO */
-.texto {
-  margin-bottom: 10px;
-  color: #e2e8f0;
+/* ========================= */
+
+.texto{
+  color:#c4c4c4;
+  font-size:16px;
 }
 
+/* ========================= */
 /* BOTÃO */
-.btn-abrir {
-  margin-top: 15px;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  display: none;
-  transition: 0.3s;
+/* ========================= */
+
+.btn-abrir{
+  margin-top:22px;
+  padding:14px 24px;
+
+  border:none;
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00ffd5,
+      #8b5cf6
+    );
+
+  color:white;
+  font-weight:800;
+
+  cursor:pointer;
+
+  display:none;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 0 20px rgba(0,255,200,0.25);
 }
 
-/* HOVER BOTÃO */
-.btn-abrir:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+.btn-abrir:hover{
+  transform:scale(1.08);
+
+  box-shadow:
+    0 0 30px rgba(0,255,200,0.4),
+    0 0 40px rgba(157,77,255,0.35);
 }
 
-/* MOSTRAR BOTÃO SÓ QUANDO ATIVA */
-.ativa .btn-abrir {
-  display: inline-block;
+/* MOSTRA BOTÃO */
+
+.ativa .btn-abrir{
+  display:inline-block;
 }
 
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+#reset{
+  transition:0.3s !important;
+
+  box-shadow:
+    0 0 20px rgba(0,255,200,0.2);
+}
+
+#reset:hover{
+  transform:scale(1.07);
+
+  box-shadow:
+    0 0 30px rgba(0,255,200,0.35),
+    0 0 45px rgba(157,77,255,0.25);
+}
+
+/* ========================= */
 /* RESPONSIVO */
-@media (max-width: 800px) {
-  .grid-pecas {
-    grid-template-columns: 1fr;
+/* ========================= */
+
+@media(max-width:850px){
+
+  .grid-pecas{
+    grid-template-columns:1fr;
   }
 
-  .hero h1 {
-    font-size: 32px;
+  .hero h1{
+    font-size:42px;
   }
+
 }
